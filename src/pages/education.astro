@@ -1,0 +1,126 @@
+---
+import { Image } from "astro:assets"
+import Layout from "../layouts/Layout.astro"
+import PageHeader from "../components/PageHeader.astro"
+import hero from "../assets/night-compost.png"
+import climate from "../assets/climate-friendly.png"
+
+const ARTICLES = [
+  ["CarbonGardeningPart1.pdf", "Carbon Gardening Part 1", "Introduction to sequestering carbon"],
+  ["CarbonGardeningPart2.pdf", "Carbon Gardening Part 2", "Sequestering carbon with mulch"],
+  ["CarbonGardeningPart3.pdf", "Carbon Gardening Part 3", "Sequestering carbon with compost"],
+  ["CarbonGardeningPart4.pdf", "Carbon Gardening Part 4", "Landscape Carbon Calculator"],
+]
+---
+
+<Layout title="Education" description="Carbon farming, carbon gardening articles, and lawn conversion with compost and mulch, from West Marin Compost." ogImage={hero}>
+  <PageHeader img={hero} title="Education" />
+  <main class="content narrow education">
+    <h2 class="lead-title">
+      West Marin Compost hopes that you will visit our website regularly to find out about events, workshops,
+      articles, and videos
+    </h2>
+
+    <h2>Carbon Farming</h2>
+    <p>Increasing organic matter in our soils helps building healthy soils:</p>
+    <ul class="bold">
+      <li>Conserve water</li>
+      <li>Reduce erosion</li>
+      <li>Improve soil structure</li>
+      <li>Diverse, abundant microbial population</li>
+      <li>Optimized nutrient management</li>
+    </ul>
+    <p>
+      Increased soil organic matter also takes CO2 from the atmosphere and sequesters it in the soil, thereby
+      helping to reverse climate change. Wise use of compost and mulches helps to carbon farm.
+    </p>
+    <p>
+      Carbon farming found its roots right here in Marin County through the{" "}
+      <a href="https://www.marincarbonproject.org" target="_blank" rel="noopener noreferrer">Marin Carbon Project</a>
+    </p>
+    <div class="video">
+      <iframe
+        title="Soil Story"
+        src="https://www.youtube.com/embed/nvAoZ14cP7Q"
+        loading="lazy"
+        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+
+    <h2 id="carbon-gardening">Getting started with carbon gardening</h2>
+    <p>
+      We can also do our part of carbon sequestration in the backyard. The same principals apply as in carbon
+      farming. Here are some educational articles that will get you going:
+    </p>
+    <ul>
+      {
+        ARTICLES.map(([file, name, blurb]) => (
+          <li>
+            <a href={`/documents/${file}`} target="_blank" rel="noopener noreferrer">{name}</a>: {blurb}
+          </li>
+        ))
+      }
+    </ul>
+    <p>
+      Compost and mulches will build organic matter in the soil. As we increase organic matter in the soil many
+      benefits are the result. The most timely are that increased soil organic matter results in great water
+      savings and help mitigate climate change. Mitigating climate change means that we can look at a future where
+      extreme fires, droughts, floods, etc. are not the norm anymore. Meanwhile, enjoy slow release nutrients from
+      compost, a diverse, large population of microorganisms that aids to reduce or eliminate pesticides, weed
+      suppression that can reduce or eliminate the use of herbicides. Mulches can keep the soil warmer in winter and
+      cooler in summer.
+    </p>
+    <a
+      href="http://www.igrowsonoma.org/wp-content/uploads/2015/09/climate-friendly-gardener-ucs.pdf"
+      target="_blank"
+      rel="noopener noreferrer">
+      <Image src={climate} alt="The Climate-Friendly Gardener" widths={[600, 1200]} sizes="(min-width: 992px) 600px, 90vw" class="climate" />
+    </a>
+
+    <h2 id="lawnConversion">Lawn Conversion/Mulching: A tool to live with drought</h2>
+    <p>
+      Lawns are big water guzzlers. Converting lawns can save a lot of water. California can never act as if there
+      is no drought. Everyone has to chip in to cope with our sustainable water management. If you have a lawn, lawn
+      conversion is a green way to conserve water, soil and labor. When you remove your lawn you also remove
+      approximately 500 years of fertile soil. The lawn that is pulled out cannot be composted, since it has too
+      much soil in it. In the landfill it contributes to greenhouse gases. So, why not just leave it in and turn it
+      into the foundation for a drought tolerant native landscape or vegetable garden. Simply cover the lawn with
+      compost, cardboard or newspaper and mulch, keep moist, and nature will do the rest for you. For more
+      information on how to do this take a look at this Lawn Conversion{" "}
+      <a href="/documents/LawnConversion.pdf" target="_blank" rel="noopener noreferrer">document</a>.{" "}
+      <b>
+        Note: given that we are in a drought, it would be prudent to place the irrigation structure and
+        compost/cardboard/mulch layer now, but hold off on planting until the next rainy season has started.
+      </b>
+    </p>
+    <p>
+      Marin Water is offering customers a cash rebate in return for removing grass in their landscapes and
+      preparing it for climate appropriate, low water use plants and efficient irrigation. Until October 31, 2021,
+      Marin Water is offering $3 per square foot of existing grass removed using a{" "}
+      <a href="http://lawntogarden.org/" target="_blank" rel="noopener noreferrer">sheet mulch</a> approach, and for
+      capping the irrigation system in the project area. <b>Please note:</b> applications for this program will be
+      available on June 1. <u>Preapproval is required to participate in this program.</u> Projects that have been
+      started, or projects that have already been completed prior to receiving approval to participate, are not
+      eligible. Contact our water efficiency team at (415) 945-1527 for additional information.
+    </p>
+  </main>
+</Layout>
+
+<style>
+  .education ul {
+    list-style: none;
+    padding: 1rem 0;
+  }
+  .education li {
+    padding: 0.2rem 0;
+  }
+  .bold {
+    font-weight: 600;
+  }
+  .climate {
+    display: block;
+    width: 75%;
+    margin: 1rem auto;
+    border: 2px solid lightgrey;
+  }
+</style>
