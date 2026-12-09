@@ -1,0 +1,414 @@
+---
+import { Icon } from "astro-icon/components"
+import { Image } from "astro:assets"
+import Layout from "../layouts/Layout.astro"
+import PageHeader from "../components/PageHeader.astro"
+import hero from "../assets/index-header.jpg"
+import cdfa from "../assets/cdfa-organic.png"
+import compostHand from "../assets/compost-hand.jpg"
+import piles from "../assets/piles.jpg"
+import products from "../assets/compostProducts.png"
+
+const ORDER = "https://westmarincompost.bulkdelivery.app/catalog"
+const MAPS = "https://maps.google.com/?q=West+Marin+Compost,+5575+Nicasio+Valley+Rd,+Nicasio,+CA+94946"
+
+const BENEFITS = [
+  ["mdi:terrain", "Improve soil structure"],
+  ["mdi:water-outline", "Conserve water"],
+  ["mdi:sprout-outline", "Reduce erosion"],
+  ["mdi:leaf", "Increase CEC (Cation Exchange Capacity)"],
+  ["mdi:recycle", "Optimized nutrient management"],
+  ["mdi:molecule-co2", "Sequester carbon (carbon farming/gardening)"],
+]
+
+const PARTNERS = [
+  ["A public-private partnership between", ["Lunny Grading and Paving, Inc.", "Lafranchi Dairy", "Marin County"]],
+  ["Technical assistance", ["West Marin Compost Coalition"]],
+  ["Administrative assistance", ["Marin Resource Conservation District (RCD)"]],
+  ["Funding support", ["USDA Natural Resources Conservation", "Service-Conservation Innovation Grant", "Lunny Grading and Paving, Inc.", "The Rathmann Family Fund", "Redwood Empire"]],
+] as const
+
+const BUSINESS = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "West Marin Compost",
+  url: "https://www.westmarincompost.com/",
+  telephone: "+1-415-662-9849",
+  email: "nancy@westmarincompost.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "5575 Nicasio Valley Rd",
+    addressLocality: "Nicasio",
+    addressRegion: "CA",
+    postalCode: "94946",
+    addressCountry: "US",
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "07:00",
+    closes: "15:00",
+  },
+  sameAs: ["https://www.facebook.com/westmarincompost"],
+}
+---
+
+<Layout
+  title="Home"
+  fullTitle="West Marin Compost | Compost, Mulch & Yard Debris Drop-off in Nicasio, CA"
+  description="West Marin Compost in Nicasio, CA makes local compost and mulch and accepts yard debris drop-off from Marin residents."
+  ogImage={hero}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(BUSINESS)} />
+  <PageHeader
+    home
+    img={hero}
+    eyebrow="Nicasio · Marin County"
+    title="West Marin Compost"
+    subtitle="Local compost, mulch and soil made from Marin's yard debris, plus yard debris drop-off for Marin residents.">
+    <div class="hero-actions">
+      <a class="button" href={ORDER}>Order online <Icon name="mdi:arrow-right" size={20} aria-hidden="true" /></a>
+      <a class="button light" href="/products/">Browse products</a>
+    </div>
+  </PageHeader>
+
+  <section class="quick-info" aria-label="Hours and location">
+    <div class="info-card">
+      <Icon name="mdi:clock-outline" size={28} aria-hidden="true" />
+      <div><strong>Open Monday – Saturday</strong><span>7:00 am – 3:00 pm</span></div>
+    </div>
+    <a class="info-card" href="tel:+14156629849">
+      <Icon name="mdi:phone-outline" size={28} aria-hidden="true" />
+      <div><strong>Call us</strong><span>(415) 662-9849</span></div>
+    </a>
+    <a class="info-card" href={MAPS} target="_blank" rel="noopener noreferrer">
+      <Icon name="mdi:map-marker-outline" size={28} aria-hidden="true" />
+      <div><strong>5575 Nicasio Valley Rd</strong><span>Nicasio, CA 94946</span></div>
+    </a>
+  </section>
+
+  <main>
+    <section class="content split">
+      <div>
+        <span class="eyebrow">Organics recycling</span>
+        <h2>Good for the environment</h2>
+        <p>
+          Marin residents can drop off yard debris at West Marin Compost to avoid landfilling. Organic matter in
+          landfills creates methane, a potent greenhouse gas. As compost or mulch it is a valuable, much needed soil
+          amendment that creates healthy soils.
+        </p>
+        <a class="button dark" href="/drop-off/">Drop-off hours &amp; fees</a>
+      </div>
+      <ul class="benefits">
+        {BENEFITS.map(([icon, text]) => (
+          <li><span class="benefit-icon"><Icon name={icon} size={24} aria-hidden="true" /></span>{text}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="band">
+      <div class="content">
+        <span class="eyebrow">In the know</span>
+        <h2>Learn more</h2>
+        <div class="cards">
+          <a class="card" href="/education/#carbon-gardening">
+            <Image src={compostHand} alt="" widths={[400, 800]} sizes="(min-width: 900px) 330px, 90vw" />
+            <div>
+              <h3>Carbon gardening</h3>
+              <p>Find out more about Carbon Gardening and how you can help mitigate climate change.</p>
+            </div>
+          </a>
+          <a class="card" href="/drop-off/">
+            <Image src={piles} alt="" widths={[400, 800]} sizes="(min-width: 900px) 330px, 90vw" />
+            <div>
+              <h3>Defensible space drop-off</h3>
+              <p>
+                Examine your home and garden for fire safety. Yard debris for clearing to meet defensible space
+                requirements can be dropped off on July 10th and August 14th.
+              </p>
+            </div>
+          </a>
+          <a class="card" href="/education/#lawnConversion">
+            <Image src={products} alt="" widths={[400, 800]} sizes="(min-width: 900px) 330px, 90vw" />
+            <div>
+              <h3>Fire-safe mulches</h3>
+              <p>Learn about fire safe uses of mulches while improving fire safety around the home.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="content split">
+      <div>
+        <Image src={cdfa} alt="CDFA Organic Input Material" width={220} class="cdfa" />
+        <h2>Nicasio Blend is Organic</h2>
+        <p>More to follow soon.</p>
+        <p>
+          Reuse your vegetable scraps at home and recycle. Take a walk through the West Marin Compost site to learn
+          more about organics recycling.
+        </p>
+      </div>
+      <a class="video video-link" href="https://www.youtube.com/watch?v=XoNtu2SoAPQ" target="_blank" rel="noopener noreferrer">
+        <img src="https://i.ytimg.com/vi/XoNtu2SoAPQ/hqdefault.jpg" alt="" loading="lazy" />
+        <span class="play"><Icon name="mdi:play" size={40} aria-hidden="true" /></span>
+        <span class="video-label">Watch the site walk on YouTube</span>
+      </a>
+    </section>
+
+    <section class="band">
+      <div class="content">
+        <span class="eyebrow">Our partners</span>
+        <h2>West Marin Compost is a public-private partnership</h2>
+        <div class="partners">
+          {PARTNERS.map(([heading, names]) => (
+            <div>
+              <h3>{heading}</h3>
+              <ul>{names.map(n => <li>{n}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <a class="button dark" href="/about/">About West Marin Compost</a>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="content">
+        <h2>Ready to order compost or mulch?</h2>
+        <p>Order online for delivery or pick-up, or call us and our staff will help you pick the right product.</p>
+        <div class="hero-actions">
+          <a class="button light" href={ORDER}>Order online</a>
+          <a class="button light" href="tel:+14156629849">(415) 662-9849</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .quick-info {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 2.5rem, 68rem);
+    margin: -2.5rem auto 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  @media (min-width: 768px) {
+    .quick-info {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .info-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .info-card svg {
+    flex: none;
+    color: var(--green);
+  }
+  .info-card strong,
+  .info-card span {
+    display: block;
+  }
+  .info-card span {
+    color: var(--muted);
+  }
+  a.info-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  a.info-card:hover {
+    transform: translateY(-2px);
+  }
+  .split {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .split {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+  }
+  .split h2 {
+    margin-top: 0;
+  }
+  .benefits {
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+  }
+  @media (min-width: 600px) {
+    .benefits {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .benefits li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--cream);
+    border-radius: var(--radius);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .benefit-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--green);
+  }
+  .band {
+    background: var(--cream);
+  }
+  .band h2 {
+    margin-top: 0;
+  }
+  .cards {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 900px) {
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+  .content a.card {
+    color: var(--text);
+    font-weight: 400;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+  }
+  .card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .card div {
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+  .card h3 {
+    margin: 0 0 0.5rem;
+    color: var(--soil);
+  }
+  .card p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  /* ponytail: the owner disabled embedding, so link out instead of an iframe */
+  .video-link {
+    position: relative;
+    display: block;
+    background: var(--soil);
+  }
+  .video-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+  }
+  .video-link:hover img {
+    opacity: 1;
+  }
+  .play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--green);
+  }
+  .content .video-label {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.6);
+    color: var(--white);
+    font-size: 0.9rem;
+  }
+  .cdfa {
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+  .partners {
+    display: grid;
+    gap: 1.5rem;
+    margin: 1.5rem 0 2rem;
+  }
+  @media (min-width: 768px) {
+    .partners {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .partners > div {
+    padding: 1.25rem;
+    background: var(--white);
+    border-radius: var(--radius);
+  }
+  .partners h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.05rem;
+    color: var(--green);
+  }
+  .partners ul {
+    list-style: none;
+    display: grid;
+    gap: 0.35rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .cta {
+    background: var(--green-dark);
+    color: var(--white);
+    text-align: center;
+  }
+  .cta h2 {
+    margin-top: 0;
+    color: var(--white);
+  }
+  .cta p {
+    color: rgb(255 255 255 / 0.85);
+  }
+  .cta .hero-actions {
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+</style>

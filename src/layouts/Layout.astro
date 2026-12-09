@@ -1,0 +1,108 @@
+---
+import { Image, getImage } from "astro:assets"
+import { Icon } from "astro-icon/components"
+import type { ImageMetadata } from "astro"
+import logo from "../assets/logo3.svg"
+import "../styles/global.css"
+
+interface Props {
+  title: string
+  description: string
+  fullTitle?: string
+  ogImage?: ImageMetadata
+}
+
+const SITE = "West Marin Compost"
+const { title, description, fullTitle = `${title} | ${SITE}`, ogImage } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site).href
+const og = ogImage && (await getImage({ src: ogImage, width: 1200, format: "jpg" }))
+
+const LINKS = [
+  ["/", "Home"],
+  ["/about/", "About"],
+  ["/products/", "Products"],
+  ["/drop-off/", "Drop Off"],
+  ["/education/", "Education"],
+  ["/faq/", "FAQ"],
+  ["/contact/", "Contact"],
+]
+const FACEBOOK = "https://www.facebook.com/westmarincompost"
+const ORDER = "https://westmarincompost.bulkdelivery.app/catalog"
+const path = Astro.url.pathname
+const MAPS = "https://maps.google.com/?q=West+Marin+Compost,+5575+Nicasio+Valley+Rd,+Nicasio,+CA+94946"
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {og && <meta property="og:image" content={new URL(og.src, Astro.site).href} />}
+    <meta name="twitter:card" content={og ? "summary_large_image" : "summary"} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <slot name="head" />
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="nav-header">
+        <a href="/"><Image src={logo} alt="West Marin Compost home" /></a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+          <Icon name="mdi:menu" size={28} class="icon-menu" aria-hidden="true" />
+          <Icon name="mdi:close" size={28} class="icon-close" aria-hidden="true" />
+        </button>
+      </div>
+      <div class="nav-links">
+        <div>
+          <ul>
+            {LINKS.map(([href, name]) => <li><a href={href} aria-current={path === href ? "page" : undefined}>{name}</a></li>)}
+          </ul>
+          <a class="button nav-cta" href={ORDER}>Order online</a>
+        </div>
+      </div>
+    </nav>
+
+    <slot />
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-title">West Marin Compost</p>
+          <p>Local compost and mulch made from Marin's yard debris, in Nicasio, California.</p>
+        </div>
+        <div>
+          <h2>Visit</h2>
+          <ul>
+            <li><a href={MAPS} target="_blank" rel="noopener noreferrer">5575 Nicasio Valley Rd<br />Nicasio, CA 94946</a></li>
+            <li>Monday – Saturday<br />7:00 am – 3:00 pm</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="tel:+14156629849">(415) 662-9849</a></li>
+            <li><a href="mailto:nancy@westmarincompost.com">nancy@westmarincompost.com</a></li>
+            <li><a href={FACEBOOK} target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright">© {new Date().getFullYear()} West Marin Compost</p>
+    </footer>
+
+    <script>
+      const nav = document.querySelector(".nav")!
+      const toggle = nav.querySelector(".nav-toggle")!
+      toggle.addEventListener("click", () => {
+        const open = nav.classList.toggle("open")
+        toggle.setAttribute("aria-expanded", String(open))
+      })
+    </script>
+  </body>
+</html>

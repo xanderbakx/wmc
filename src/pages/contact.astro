@@ -1,0 +1,85 @@
+---
+import { Icon } from "astro-icon/components"
+import Layout from "../layouts/Layout.astro"
+import PageHeader from "../components/PageHeader.astro"
+import hero from "../assets/machine.jpg"
+---
+
+<Layout title="Contact" description="Contact West Marin Compost in Nicasio, CA: phone, email for orders and manure hauling, and a map to the site." ogImage={hero}>
+  <PageHeader narrow img={hero} title="Contact" />
+  <main class="content narrow contact">
+    <p class="notice"><Icon name="mdi:calendar-alert" size={22} aria-hidden="true" />We will be closed Memorial Day and July 4</p>
+    <p class="lead">West Marin Compost welcomes your inquiries and comments.</p>
+
+    <ul class="contact-cards">
+      <li>
+        <a href="tel:+14156629849">
+          <Icon name="mdi:phone-outline" size={26} aria-hidden="true" />
+          <span><strong>Phone</strong>(415) 662-9849</span>
+        </a>
+      </li>
+      <li>
+        <a href="mailto:nancy@westmarincompost.com">
+          <Icon name="mdi:email-outline" size={26} aria-hidden="true" />
+          <span><strong>Orders</strong>nancy@westmarincompost.com</span>
+        </a>
+      </li>
+      <li>
+        <a href="mailto:kevin@westmarincompost.com">
+          <Icon name="mdi:email-outline" size={26} aria-hidden="true" />
+          <span><strong>Manure hauling / Soil questions</strong>kevin@westmarincompost.com</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="video">
+      <iframe title="Map to West Marin Compost" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3140.8221090288475!2d-122.70785921510539!3d38.074523771706296!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085b8a52bb01cd1%3A0xbd730200e9ac9254!2sWest+Marin+Compost!5e0!3m2!1sen!2sus!4v1552948801542" loading="lazy" allowfullscreen></iframe>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .content .notice {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: fit-content;
+    margin-bottom: 1.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: #f6e3dc;
+    color: var(--red);
+    font-weight: 600;
+  }
+  .contact-cards {
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .content .contact-cards a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-weight: 400;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .content .contact-cards a:hover {
+    border-color: var(--green);
+    background: var(--cream);
+  }
+  .contact-cards svg {
+    flex: none;
+    color: var(--green);
+  }
+  .contact-cards strong {
+    display: block;
+    color: var(--soil);
+  }
+</style>
