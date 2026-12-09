@@ -1,0 +1,85 @@
+---
+import { Image } from "astro:assets"
+import logo from "../assets/logo3.svg"
+import "../styles/global.css"
+
+interface Props {
+  title: string
+  description?: string
+}
+
+const SITE = "West Marin Compost"
+const {
+  title,
+  description = "The West Marin Compost project is a community-driven solution that benefits the environment, the agricultural community, the county and the local community in numerous ways.",
+} = Astro.props
+const fullTitle = `${title} | ${SITE}`
+
+const LINKS = [
+  ["/", "Home"],
+  ["/about/", "About"],
+  ["/products/", "Products"],
+  ["/drop-off/", "Drop Off"],
+  ["/education/", "Education"],
+  ["/faq/", "FAQ"],
+  ["/contact/", "Contact"],
+]
+const FACEBOOK = "https://www.facebook.com/westmarincompost"
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <script
+      is:inline
+      async
+      src="https://platform-api.sharethis.com/js/sharethis.js#property=5c9989c82c4f3b001126e79d&product=sop"
+    ></script>
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="nav-header">
+        <a href="/"><Image src={logo} alt="West Marin Compost" /></a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+      <ul class="nav-links">
+        {LINKS.map(([href, name]) => <li><a href={href}>{name}</a></li>)}
+      </ul>
+      <a class="nav-fb" href={FACEBOOK} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>
+      </a>
+    </nav>
+
+    <slot />
+
+    <footer class="footer">
+      <div class="footer-title">West Marin Compost</div>
+      <p>
+        <a href="mailto:nancy@westmarincompost.com">nancy@westmarincompost.com</a> ·
+        <a href={FACEBOOK} target="_blank" rel="noopener noreferrer">Facebook</a>
+      </p>
+      <p>Monday - Saturday, 7:00 am - 3:00 pm</p>
+      <p><a href="tel:+14156629849">(415) 662-9849</a></p>
+      <p>5575 Nicasio Valley Rd. Nicasio, CA 94946</p>
+      <p class="copyright">Copyright &copy; {new Date().getFullYear()} West Marin Compost</p>
+    </footer>
+
+    <script>
+      const nav = document.querySelector(".nav")!
+      const toggle = nav.querySelector(".nav-toggle")!
+      toggle.addEventListener("click", () => {
+        const open = nav.classList.toggle("open")
+        toggle.setAttribute("aria-expanded", String(open))
+      })
+    </script>
+  </body>
+</html>

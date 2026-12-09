@@ -1,0 +1,72 @@
+---
+import Layout from "../layouts/Layout.astro"
+import PageHeader from "../components/PageHeader.astro"
+import hero from "../assets/compost-piles3.png"
+
+const FEES = [
+  ["Green material", "$40/cubic yard"],
+  ["Tree trunks", "$125/ton"],
+  ["Tree stumps up to 1' diameter", "$110 each"],
+  ["Tree stumps up to 2' diameter", "$220 each"],
+  ["Tree stumps up to 3' diameter", "$330 each"],
+  ["Dimensional lumber/wood scraps", "Will no longer be accepted"],
+]
+---
+
+<Layout title="Drop Off">
+  <PageHeader img={hero} title="Drop Off" />
+  <main class="content narrow">
+    <h1 class="lead-title">Got Yard Debris?</h1>
+
+    <h2>The green materials drop off site is open to the public:</h2>
+    <p class="bold">Monday - Saturday from 7:00am to 3:00pm</p>
+    <p class="bold">5575 Nicasio Valley Rd, Nicasio, CA 94946</p>
+    <p class="bold">(415) 662-9849</p>
+
+    <h2>Drop off fee</h2>
+    <p>
+      The drop off fee provides essential long-term support for the project and is competitive with alternative
+      green materials disposal options for West Marin residents, while reducing the time and fuel needed for
+      trucking to East Marin disposal sites, or beyond.
+    </p>
+    <p>
+      <b>Please note: </b>It is illegal to put toxins into the green can or dispose of them in any but an approved
+      toxic waste facility. Each incoming load is inspected; contaminated loads are not accepted. If contaminants
+      are found following off-loading, the driver will be required to immediately reload and remove the material
+      from the site.
+    </p>
+    <p>Only clean green material (yard debris) will be accepted at the drop off site.</p>
+    <p>
+      <b>Tipping fee: </b>A tipping fee is charged for all materials delivered to the drop off site. Each load will
+      be measured to assess the volume.
+    </p>
+
+    <table class="fees">
+      {FEES.map(([item, fee]) => <tr><td>{item}</td><td>{fee}</td></tr>)}
+    </table>
+
+    <p>
+      <b>West Marin equestrian facilities: </b>West Marin Compost provides manure hauling services. We will place an
+      empty dumpster for used bedding and manure. Full dumpsters are hauled and replaced by an empty one as needed.
+      Please call us at (415) 662-9849 to set up your service and discuss fees.
+    </p>
+    <p><b>Other manures: </b>Please contact us for services on other manure management.</p>
+  </main>
+</Layout>
+
+<style>
+  .bold {
+    font-weight: 600;
+  }
+  .fees {
+    width: 100%;
+    margin: 1rem 0;
+    font-weight: 600;
+    border-collapse: collapse;
+  }
+  .fees td {
+    padding: 0.2rem 1rem 0.2rem 0;
+    width: 50%;
+    vertical-align: top;
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import Layout from "../layouts/Layout.astro"
+import PageHeader from "../components/PageHeader.astro"
+import hero from "../assets/machine.jpg"
+---
+
+<Layout title="Contact">
+  <PageHeader img={hero} title="Contact" />
+  <main class="content narrow contact">
+    <h3>We will be closed Memorial Day and July 4</h3>
+    <h1 class="lead-title">West Marin Compost welcomes your inquiries and comments</h1>
+
+    <div class="video">
+      <iframe
+        title="Map to West Marin Compost"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3140.8221090288475!2d-122.70785921510539!3d38.074523771706296!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085b8a52bb01cd1%3A0xbd730200e9ac9254!2sWest+Marin+Compost!5e0!3m2!1sen!2sus!4v1552948801542"
+        loading="lazy"
+        allowfullscreen></iframe>
+    </div>
+
+    <p>Phone: <a href="tel:+14156629849">(415) 662-9849</a></p>
+    <p>Orders: <a href="mailto:nancy@westmarincompost.com">nancy@westmarincompost.com</a></p>
+    <p>
+      Manure hauling / Soil questions: <a href="mailto:kevin@westmarincompost.com">kevin@westmarincompost.com</a>
+    </p>
+  </main>
+</Layout>
+
+<style>
+  .contact h3 {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .contact p {
+    text-align: center;
+    font-weight: 600;
+  }
+  .contact a {
+    text-decoration: none;
+    color: var(--brown);
+  }
+</style>
