@@ -13,7 +13,7 @@ interface Props {
 
 const SITE = "West Marin Compost"
 const { title, description, fullTitle = `${title} | ${SITE}`, ogImage } = Astro.props
-const canonical = new URL(Astro.url.pathname, Astro.site)
+const canonical = new URL(Astro.url.pathname, Astro.site).href
 const og = ogImage && (await getImage({ src: ogImage, width: 1200, format: "jpg" }))
 
 const LINKS = [
@@ -41,7 +41,7 @@ const MAPS = "https://maps.google.com/?q=West+Marin+Compost,+5575+Nicasio+Valley
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    {og && <meta property="og:image" content={new URL(og.src, Astro.site)} />}
+    {og && <meta property="og:image" content={new URL(og.src, Astro.site).href} />}
     <meta name="twitter:card" content={og ? "summary_large_image" : "summary"} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />

@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components"
 import { Image } from "astro:assets"
 import Layout from "../layouts/Layout.astro"
 import PageHeader from "../components/PageHeader.astro"
@@ -38,7 +39,8 @@ const BUSINESS = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(BUSINESS)} />
   <PageHeader home img={hero} title="West Marin Compost" subtitle="5575 Nicasio Valley Rd, Nicasio, CA 94946">
     <a class="button" href="/products/">Products</a>
-    <span class="chevron" aria-hidden="true">⌄</span>
+    <a class="button order" href="https://westmarincompost.bulkdelivery.app/catalog">Order online</a>
+    <Icon name="mdi:chevron-down" size={112} class="chevron" aria-hidden="true" />
   </PageHeader>
 
   <main class="content narrow home-info">
@@ -108,12 +110,14 @@ const BUSINESS = {
 </Layout>
 
 <style>
+  .order {
+    margin-top: -1rem;
+  }
   .chevron {
     position: absolute;
-    bottom: 0;
+    bottom: -0.5rem;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 3rem;
     color: var(--white);
   }
   .home-info {
