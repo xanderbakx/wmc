@@ -3,7 +3,6 @@ import { Image } from "astro:assets"
 import Layout from "../layouts/Layout.astro"
 import PageHeader from "../components/PageHeader.astro"
 import hero from "../assets/piles.jpg"
-import table from "../assets/table.png"
 import nicasio from "../assets/nicasioBlend.png"
 import hiTest from "../assets/marinHiTest.png"
 import livingBiochar from "../assets/livingBiochar.png"
@@ -15,6 +14,17 @@ import biochar from "../assets/biochar.png"
 import compostProducts from "../assets/compostProducts.png"
 import oysterShell from "../assets/oysterShell.png"
 
+const COVERAGE = [
+  [12, 27],
+  [10, 32.5],
+  [8, 40.5],
+  [6, 54],
+  [4, 81],
+  [3, 108],
+  [2, 162],
+  [1, 324],
+  [0.5, 648],
+]
 const ORDER_URL = "https://westmarincompost.bulkdelivery.app/product/"
 const PRODUCTS = [
   {
@@ -119,7 +129,15 @@ const PRODUCTS = [
       medium.
     </p>
 
-    <Image src={table} alt="Coverage table: how much material you need" widths={[600, 1200]} sizes="600px" class="table" />
+    <table class="coverage">
+      <caption>1 cubic yard will cover</caption>
+      <thead>
+        <tr><th scope="col">Inches deep</th><th scope="col">Square feet</th></tr>
+      </thead>
+      <tbody>
+        {COVERAGE.map(([depth, sqft]) => <tr><td>{depth}</td><td>{sqft}</td></tr>)}
+      </tbody>
+    </table>
 
     <div class="price-lists">
       <a href="/documents/WMC_Price_List_2022.pdf" target="_blank" rel="noopener noreferrer">Price List PDF</a>
@@ -135,7 +153,7 @@ const PRODUCTS = [
             <Image src={p.image} alt={p.name} widths={[400, 800]} sizes="(min-width: 600px) 250px, 90vw" />
             <div>
               <p>{p.description}</p>
-              <a class="button dark order" href={ORDER_URL + p.order}>Order</a>
+              <a class="button order" href={ORDER_URL + p.order}>Order</a>
             </div>
           </div>
         </details>
@@ -179,87 +197,144 @@ const PRODUCTS = [
 
 <style>
   .products .calculator {
-    color: var(--brown);
-    text-decoration: none;
+    color: var(--green);
   }
-  .table {
-    display: block;
-    max-width: min(600px, 100%);
-    margin: 1rem auto 1.5rem;
+  .coverage {
+    width: min(28rem, 100%);
+    margin: 2.5rem auto 2rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+  }
+  .coverage caption {
+    margin-bottom: 0.75rem;
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--soil);
+  }
+  .coverage th,
+  .coverage td {
+    width: 50%;
+    padding: 0.55rem 1.25rem;
+    text-align: center;
+  }
+  .coverage th {
+    background: var(--green);
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .coverage tbody tr:nth-child(even) {
+    background: var(--cream);
+  }
+  .coverage td {
+    color: var(--text);
   }
   .price-lists {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.6rem;
-    margin-bottom: 1rem;
+    gap: 0.75rem;
+    margin-bottom: 3.5rem;
   }
-  .price-lists a {
-    background: #6c757d;
-    color: var(--white);
+  .content .price-lists a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    color: var(--soil);
+    font-weight: 600;
     text-decoration: none;
-    padding: 0.375rem 0.75rem;
-    border-radius: 0.25rem;
+    transition: border-color 0.2s ease, background 0.2s ease;
   }
-  .price-lists a:hover {
-    background: #5a6268;
+  .content .price-lists a:hover {
+    border-color: var(--soil);
+    background: var(--cream);
   }
   details {
-    border: 1px solid rgba(0, 0, 0, 0.125);
-    border-radius: 0.25rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+  }
+  details[open] {
+    box-shadow: var(--shadow);
   }
   summary {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    min-height: 4rem;
+    padding: 1rem 3.5rem 1rem 1.25rem;
     cursor: pointer;
-    padding: 0.75rem 1.25rem;
-    background: rgba(0, 0, 0, 0.03);
-    color: var(--green);
-    font-size: 1.25rem;
-    font-weight: 500;
-    text-align: center;
     list-style: none;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--soil);
+    transition: background 0.2s ease;
+  }
+  summary:hover {
+    background: var(--cream);
   }
   summary::-webkit-details-marker {
     display: none;
   }
-  summary {
-    position: relative;
-  }
   summary::after {
-    content: "+";
+    content: "";
     position: absolute;
-    right: 1.25rem;
+    right: 1.4rem;
     top: 50%;
-    transform: translateY(-50%);
-    color: var(--grey);
+    width: 0.6rem;
+    height: 0.6rem;
+    border-right: 2px solid var(--green);
+    border-bottom: 2px solid var(--green);
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform 0.2s ease;
   }
   details[open] summary::after {
-    content: "−";
+    transform: translateY(-30%) rotate(-135deg);
   }
   .summary-price {
-    display: block;
+    margin-left: auto;
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    background: var(--cream);
+    font-family: var(--sans);
     font-size: 0.9rem;
-    color: var(--grey);
+    font-weight: 600;
+    color: var(--green-dark);
   }
   .product {
-    padding: 1.25rem;
+    padding: 0 1.25rem 1.5rem;
   }
   .product img {
     display: block;
     width: 100%;
     max-width: min(400px, 100%);
-    margin: 0 auto 0.5rem;
+    margin: 0 auto 1rem;
+    border-radius: 0.75rem;
   }
   .order {
-    margin: 1rem 0 0;
-    font-size: 1rem;
-    letter-spacing: 0.2rem;
+    margin-top: 0.5rem;
   }
   @media (min-width: 600px) {
     .product {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 3fr;
-      gap: 1rem;
+      gap: 1.5rem;
     }
     .product img {
       margin: 0;

@@ -5,19 +5,22 @@ import type { ImageMetadata } from "astro"
 interface Props {
   img: ImageMetadata
   title: string
+  eyebrow?: string
   subtitle?: string
   home?: boolean
+  narrow?: boolean
 }
 
-const { img, title, subtitle, home = false } = Astro.props
+const { img, title, eyebrow, subtitle, home = false, narrow = false } = Astro.props
 const [small, large] = await Promise.all([
   getImage({ src: img, width: 800, format: "webp" }),
   getImage({ src: img, width: 1920, format: "webp" }),
 ])
 ---
 
-<header class:list={["hero", { home }]} style={`--bg-sm: url(${small.src}); --bg: url(${large.src})`}>
+<header class:list={["hero", { home, narrow }]} style={`--bg-sm: url(${small.src}); --bg: url(${large.src})`}>
   <div class="banner">
+    {eyebrow && <p class="hero-eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>
     {subtitle && <p class="subtitle">{subtitle}</p>}
     <slot />
@@ -26,42 +29,53 @@ const [small, large] = await Promise.all([
 
 <style>
   .hero {
-    --overlay: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35));
-    min-height: 60vh;
-    background: var(--overlay), var(--bg-sm) center/cover no-repeat;
+    --overlay: linear-gradient(100deg, rgb(28 20 12 / 0.78) 0%, rgb(28 20 12 / 0.45) 55%, rgb(28 20 12 / 0.15) 100%);
     display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
+    align-items: flex-end;
+    min-height: 18rem;
+    background: var(--overlay), var(--bg-sm) center/cover no-repeat;
+    color: var(--white);
   }
   @media (min-width: 800px) {
     .hero {
+      min-height: 22rem;
       background-image: var(--overlay), var(--bg);
     }
   }
-  /* ponytail: fixed backgrounds render zoomed/blurry on iOS, so desktop only */
-  @media (hover: hover) and (min-width: 768px) {
-    .hero {
-      background-attachment: fixed;
-    }
-  }
   .home {
-    min-height: calc(100svh - 56px);
+    align-items: center;
+    min-height: min(calc(100svh - var(--nav-h)), 46rem);
   }
   .banner {
-    margin-bottom: 3rem;
-    text-align: center;
-    color: var(--white);
+    width: min(100% - 2.5rem, 68rem);
+    margin: 0 auto;
+    padding: 3rem 0 2.5rem;
+  }
+  .narrow .banner {
+    width: min(100% - 2.5rem, 46rem);
+  }
+  .home .banner {
+    padding: 4rem 0;
+  }
+  .hero-eyebrow {
+    margin-bottom: 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #cfe3bf;
   }
   h1 {
-    font-size: 2.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.75rem;
+    font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+    max-width: 18ch;
+  }
+  .home h1 {
+    font-size: clamp(2.6rem, 1.6rem + 4vw, 4.75rem);
   }
   .subtitle {
-    font-family: cursive;
-    letter-spacing: 0.15rem;
-    font-size: 1.5rem;
-    margin: 0 5rem;
+    max-width: 38rem;
+    margin-top: 1rem;
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+    color: rgb(255 255 255 / 0.9);
   }
 </style>

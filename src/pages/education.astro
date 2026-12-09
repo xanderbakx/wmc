@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets"
+import { Icon } from "astro-icon/components"
 import Layout from "../layouts/Layout.astro"
 import PageHeader from "../components/PageHeader.astro"
 import hero from "../assets/night-compost.png"
@@ -14,16 +15,15 @@ const ARTICLES = [
 ---
 
 <Layout title="Education" description="Carbon farming, carbon gardening articles, and lawn conversion with compost and mulch, from West Marin Compost." ogImage={hero}>
-  <PageHeader img={hero} title="Education" />
+  <PageHeader narrow img={hero} title="Education" />
   <main class="content narrow education">
-    <h2 class="lead-title">
-      West Marin Compost hopes that you will visit our website regularly to find out about events, workshops,
-      articles, and videos
-    </h2>
+    <p class="lead">
+      West Marin Compost hopes that you will visit our website regularly to find out about events, workshops, articles, and videos.
+    </p>
 
     <h2>Carbon Farming</h2>
     <p>Increasing organic matter in our soils helps building healthy soils:</p>
-    <ul class="bold">
+    <ul class="chips">
       <li>Conserve water</li>
       <li>Reduce erosion</li>
       <li>Improve soil structure</li>
@@ -52,11 +52,14 @@ const ARTICLES = [
       We can also do our part of carbon sequestration in the backyard. The same principals apply as in carbon
       farming. Here are some educational articles that will get you going:
     </p>
-    <ul>
+    <ul class="articles">
       {
         ARTICLES.map(([file, name, blurb]) => (
           <li>
-            <a href={`/documents/${file}`} target="_blank" rel="noopener noreferrer">{name}</a>: {blurb}
+            <a href={`/documents/${file}`} target="_blank" rel="noopener noreferrer">
+              <Icon name="mdi:file-document-outline" size={28} aria-hidden="true" />
+              <span><strong>{name}</strong>{blurb}</span>
+            </a>
           </li>
         ))
       }
@@ -107,20 +110,62 @@ const ARTICLES = [
 </Layout>
 
 <style>
-  .education ul {
+  .chips {
     list-style: none;
-    padding: 1rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.5rem 0 1.5rem;
   }
-  .education li {
-    padding: 0.2rem 0;
-  }
-  .bold {
+  .chips li {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: var(--cream);
+    color: var(--green-dark);
     font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .articles {
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+    margin: 1rem 0 1.5rem;
+  }
+  @media (min-width: 600px) {
+    .articles {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .content .articles a {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    height: 100%;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-weight: 400;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .content .articles a:hover {
+    border-color: var(--green);
+    background: var(--cream);
+  }
+  .articles svg {
+    flex: none;
+    color: var(--green);
+  }
+  .articles strong {
+    display: block;
+    color: var(--soil);
   }
   .climate {
     display: block;
-    width: 75%;
-    margin: 1rem auto;
-    border: 2px solid lightgrey;
+    width: min(100%, 26rem);
+    margin: 1.5rem auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
   }
 </style>
