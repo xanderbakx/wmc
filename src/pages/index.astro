@@ -4,9 +4,38 @@ import Layout from "../layouts/Layout.astro"
 import PageHeader from "../components/PageHeader.astro"
 import hero from "../assets/index-header.jpg"
 import cdfa from "../assets/cdfa-organic.png"
+
+const BUSINESS = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "West Marin Compost",
+  url: "https://www.westmarincompost.com/",
+  telephone: "+1-415-662-9849",
+  email: "nancy@westmarincompost.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "5575 Nicasio Valley Rd",
+    addressLocality: "Nicasio",
+    addressRegion: "CA",
+    postalCode: "94946",
+    addressCountry: "US",
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "07:00",
+    closes: "15:00",
+  },
+  sameAs: ["https://www.facebook.com/westmarincompost"],
+}
 ---
 
-<Layout title="Home">
+<Layout
+  title="Home"
+  fullTitle="West Marin Compost | Compost, Mulch & Yard Debris Drop-off in Nicasio, CA"
+  description="West Marin Compost in Nicasio, CA makes local compost and mulch and accepts yard debris drop-off from Marin residents."
+  ogImage={hero}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(BUSINESS)} />
   <PageHeader home img={hero} title="West Marin Compost" subtitle="5575 Nicasio Valley Rd, Nicasio, CA 94946">
     <a class="button" href="/products/">Products</a>
     <span class="chevron" aria-hidden="true">⌄</span>
@@ -75,7 +104,6 @@ import cdfa from "../assets/cdfa-organic.png"
     </ul>
 
     <a class="button dark" href="/about/">About</a>
-    <div class="sharethis-inline-share-buttons"></div>
   </main>
 </Layout>
 

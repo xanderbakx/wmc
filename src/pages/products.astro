@@ -88,7 +88,7 @@ const PRODUCTS = [
 ]
 ---
 
-<Layout title="Products">
+<Layout title="Products" description="Compost, mulch, biochar, amended soil and oyster shell from West Marin Compost, with prices per cubic yard and downloadable price lists." ogImage={hero}>
   <PageHeader img={hero} title="Products" />
   <main class="content products">
     <p>
@@ -99,7 +99,7 @@ const PRODUCTS = [
         href="https://www.savingwater.org/lawn-garden/soil-mulch-compost-fertilizers/compost-mulch-calculator/"
         target="_blank"
         rel="noopener noreferrer"><b>online calculator</b></a>. Of course, our knowledgeable staff is happy to assist you in deciding which
-      product best suits your needs. <b>(415) 662-9849</b>
+      product best suits your needs. <b><a href="tel:+14156629849">(415) 662-9849</a></b>
     </p>
     <p>
       Compost is a soil amendment and should not be used by itself. It is intended to improve soil properties such
@@ -115,11 +115,11 @@ const PRODUCTS = [
       <a href="/documents/WMC_Lista_de_Precios_2022.pdf" target="_blank" rel="noopener noreferrer">Obtenga su PDF de nuestra lista de precios aquí</a>
     </div>
 
-    <h1 class="lead-title">Click on the compost items below to learn more</h1>
+    <h2 class="lead-title">Click on the compost items below to learn more</h2>
     {
       PRODUCTS.map(p => (
         <details>
-          <summary>{p.name}</summary>
+          <summary>{p.name}{p.price && <span class="summary-price">{p.price}</span>}</summary>
           <div class="product">
             <Image src={p.image} alt={p.name} widths={[400, 800]} sizes="(min-width: 600px) 250px, 90vw" />
             <div>
@@ -173,7 +173,7 @@ const PRODUCTS = [
   }
   .table {
     display: block;
-    max-width: 600px;
+    max-width: min(600px, 100%);
     margin: 1rem auto 1.5rem;
   }
   .price-lists {
@@ -210,6 +210,25 @@ const PRODUCTS = [
   }
   summary::-webkit-details-marker {
     display: none;
+  }
+  summary {
+    position: relative;
+  }
+  summary::after {
+    content: "+";
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--grey);
+  }
+  details[open] summary::after {
+    content: "−";
+  }
+  .summary-price {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--grey);
   }
   .product {
     padding: 1.25rem;

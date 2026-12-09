@@ -10,10 +10,13 @@ interface Props {
 }
 
 const { img, title, subtitle, home = false } = Astro.props
-const bg = await getImage({ src: img, width: 1920, format: "webp" })
+const [small, large] = await Promise.all([
+  getImage({ src: img, width: 800, format: "webp" }),
+  getImage({ src: img, width: 1920, format: "webp" }),
+])
 ---
 
-<header class:list={["hero", { home }]} style={`--bg: url(${bg.src})`}>
+<header class:list={["hero", { home }]} style={`--bg-sm: url(${small.src}); --bg: url(${large.src})`}>
   <div class="banner">
     <h1>{title}</h1>
     {subtitle && <p class="subtitle">{subtitle}</p>}
@@ -23,16 +26,27 @@ const bg = await getImage({ src: img, width: 1920, format: "webp" })
 
 <style>
   .hero {
+    --overlay: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35));
     min-height: 60vh;
-    background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
-      var(--bg) center/cover fixed no-repeat;
+    background: var(--overlay), var(--bg-sm) center/cover no-repeat;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
   }
+  @media (min-width: 800px) {
+    .hero {
+      background-image: var(--overlay), var(--bg);
+    }
+  }
+  /* ponytail: fixed backgrounds render zoomed/blurry on iOS, so desktop only */
+  @media (hover: hover) and (min-width: 768px) {
+    .hero {
+      background-attachment: fixed;
+    }
+  }
   .home {
-    min-height: calc(100vh - 56px);
+    min-height: calc(100svh - 56px);
   }
   .banner {
     margin-bottom: 3rem;

@@ -4,7 +4,8 @@
   --brown: #6f3e23;
   --grey: #474747;
   --red: #a63421;
-  --green: #4b8632;
+  --red-on-dark: #c93f28; /* --red fails 3:1 on the dark footer */
+  --green: #477f30; /* darkened from #4b8632 to pass WCAG AA on white */
 }
 
 * {
@@ -20,6 +21,10 @@ body {
 img {
   max-width: 100%;
   height: auto;
+}
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
 }
 
 /* nav */
@@ -37,13 +42,16 @@ img {
   cursor: pointer;
 }
 .nav-links {
-  list-style: none;
-  height: 0;
-  overflow: hidden;
-  transition: height 1s ease-in-out;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s ease-in-out;
 }
 .nav.open .nav-links {
-  height: 280px;
+  grid-template-rows: 1fr;
+}
+.nav-links ul {
+  list-style: none;
+  overflow: hidden;
 }
 .nav-links a {
   display: block;
@@ -75,9 +83,11 @@ img {
     display: none;
   }
   .nav-links {
-    height: auto;
-    display: flex;
+    grid-template-rows: 1fr;
     margin-left: auto;
+  }
+  .nav-links ul {
+    display: flex;
   }
   .nav-links a:hover {
     background: var(--white);
@@ -104,20 +114,20 @@ img {
   transition: color 0.5s ease-in-out;
 }
 .footer a:hover {
-  color: var(--red);
+  color: var(--red-on-dark);
 }
 .footer-title {
   width: 20rem;
   max-width: 90%;
-  color: var(--red);
+  color: var(--red-on-dark);
   text-transform: uppercase;
   padding: 0.3rem 1rem;
   margin: 0 auto 2rem;
   font-size: 1.5rem;
-  border: 0.15rem solid var(--red);
+  border: 0.15rem solid var(--red-on-dark);
 }
 .footer .copyright {
-  color: var(--grey);
+  color: #aaa;
   margin-top: 3rem;
 }
 
@@ -151,14 +161,16 @@ img {
 .content a {
   color: var(--green);
 }
-.lead-title {
+.content .lead-title {
+  color: var(--black);
+  padding: 0;
   text-align: center;
   margin: 0 auto 2rem;
   letter-spacing: 0.3rem;
   font-size: 1rem;
   text-transform: uppercase;
 }
-.lead-title::after {
+.content .lead-title::after {
   content: "";
   display: block;
   width: 12rem;
@@ -167,12 +179,12 @@ img {
   margin: 0.5rem auto;
 }
 @media (min-width: 768px) {
-  .lead-title {
+  .content .lead-title {
     font-size: 1.2rem;
   }
 }
 @media (min-width: 992px) {
-  .lead-title {
+  .content .lead-title {
     font-size: 1.5rem;
   }
 }
